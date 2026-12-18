@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'self'">
+<title>Flimbus call</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  body { font: 14px/1.3 'Segoe UI', system-ui, sans-serif; color: #F1ECE4; }
+  .card { position: absolute; inset: 12px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #241F2D; border: 1px solid rgba(241, 236, 228, 0.1); border-radius: 18px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5); }
+  .av { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #3D3549; display: grid; place-items: center; overflow: hidden; font-size: 24px; font-weight: 600; color: #EDC27A; }
+  .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .txt { flex: 1; min-width: 0; }
+  .name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { color: #A69DB2; margin-top: 2px; }
+  .btns { flex: none; display: flex; gap: 10px; }
+  button { appearance: none; border: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; padding: 0; transition: transform 0.12s; }
+  button:hover { transform: scale(1.06); }
+  button:active { transform: scale(0.96); }
+  button:focus-visible { outline: 2px solid #EDC27A; outline-offset: 2px; }
+  .yes { background: #3FAE7C; }
+  .no { background: #D9514A; }
+  svg { width: 22px; height: 22px; fill: currentColor; display: block; }
+  .no svg { transform: rotate(135deg); }
+  .ring { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(237, 194, 122, 0.55); animation: pulse 1.6s ease-out infinite; }
+  .av-wrap { position: relative; flex: none; }
+  @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(1.25); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ring { animation: none; opacity: 0.5; } }
+</style>
+</head>
+<body>
+<div class="card" role="alertdialog" aria-label="Incoming call">
+  <div class="av-wrap"><div class="ring"></div><div class="av" id="av"></div></div>
+  <div class="txt"><div class="name" id="name"></div><div class="sub" id="sub"></div></div>
+  <div class="btns">
+    <button class="no" id="no" aria-label="Decline" title="Decline"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button>
+    <button class="yes" id="yes" aria-label="Answer" title="Answer"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button>
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

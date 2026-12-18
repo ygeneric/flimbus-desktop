@@ -1,0 +1,65 @@
+{
+  "name": "flimbus-desktop",
+  "productName": "Flimbus",
+  "version": "0.2.3",
+  "description": "Desktop app for Chatting Flimbus: tray, native alerts, background shortcuts and screen sharing with sound",
+  "author": {
+    "name": "Chatting Flimbus - https://flimbus.generic.city/"
+  },
+  "homepage": "https://flimbus.generic.city/",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "native": "node native/build.mjs",
+    "dist": "node native/build.mjs --if-missing && electron-builder --win nsis --x64",
+    "pack": "node native/build.mjs --if-missing && electron-builder --win dir --x64"
+  },
+  "build": {
+    "appId": "city.generic.flimbus",
+    "productName": "Flimbus",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "*.js",
+      "popup/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/bin/flimbus-audio.exe",
+        "to": "native/flimbus-audio.exe"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://flimbus.generic.city/download/"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Flimbus",
+      "artifactName": "Flimbus-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "^3.3.8"
+  }
+}
